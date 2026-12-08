@@ -1,87 +1,174 @@
 /* ==========================================================
-   Credentials: React Bits FolderFloat. Pills (one per certificate)
-   float out of the folder; picking one opens the lightbox.
-   The wrapper reserves room above the folder for the pill cloud.
+   Credentials: React Bits ScrollStack (window scroll).
+   Each certificate card pins under the navbar; the next one
+   slides up over it and the ones beneath shrink and dim.
    ========================================================== */
 
-.credfolder {
-  --thumb-h: 132px;
+.certstack .scroll-stack__inner {
+  padding-inline: 0;
+}
+
+.certstack .certcard {
+  height: 26rem;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  border-radius: 28px;
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--a1) 16%, transparent), transparent 55%),
+    var(--bg-elev);
+  border: 1px solid color-mix(in srgb, var(--a1) 35%, var(--border));
+  box-shadow:
+    0 -14px 40px -18px rgba(0, 0, 0, 0.55),
+    0 26px 50px -26px rgba(0, 0, 0, 0.6);
+}
+
+.certcard__visual {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--a1) 22%, transparent), transparent 60%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--a2) 18%, transparent), transparent 60%),
+    var(--bg-elev-2);
+  border: 1px solid var(--border);
+}
+
+.certcard__visual > :first-child {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.certcard__visual:hover > :first-child {
+  transform: scale(1.03);
+}
+
+.certcard__zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.certcard__visual:hover .certcard__zoom,
+.certcard__visual:focus-visible .certcard__zoom {
+  opacity: 1;
+}
+
+.certcard__info {
+  min-width: 0;
+  min-height: 0;
   display: flex;
-  justify-content: center;
-  padding-top: calc(var(--thumb-h) + 90px);
+  flex-direction: column;
+  gap: 10px;
 }
 
-.credfolder .folder-float {
-  font-family: var(--font-body);
-  font-size: 14px;
-}
-
-.credfolder .folder-float__item {
-  height: auto;
-  padding: 6px;
-  border-radius: 12px;
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(5, 31, 32, 0.1);
-}
-
-.credfolder__thumb {
-  display: block;
-  height: var(--thumb-h);
-  width: auto;
-  /* the global img { max-width: 100% } resolves to 0 inside the shrink-to-fit pill */
-  max-width: none;
-  border-radius: 7px;
-  pointer-events: none;
-  user-select: none;
-}
-
-.credfolder .folder-float__item:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-}
-
-.credfolder .folder-float__label {
-  font-family: var(--font-display);
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
-
-.credfolder .folder-float__sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.credfolder__hint {
-  margin: 22px 0 0;
-  text-align: center;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.certcard__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
   color: var(--text-dim);
 }
 
-.credfolder__hint-touch {
-  display: none;
+.certcard__num {
+  color: var(--cyan);
 }
 
-@media (hover: none), (pointer: coarse) {
-  .credfolder__hint-mouse {
-    display: none;
-  }
-  .credfolder__hint-touch {
-    display: inline;
-  }
+.certcard__verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #22e37a;
 }
 
-@media (max-width: 560px) {
-  .credfolder {
-    --thumb-h: 82px;
+.certcard__date {
+  margin-left: auto;
+}
+
+.certcard__info h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.certcard__issuer {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+.certcard__id {
+  margin: -4px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.certcard__desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.certcard__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.certcard__actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* Phones / narrow tablets: photo above details on a taller card */
+@media (max-width: 760px) {
+  .certstack .certcard {
+    height: auto;
+    min-height: 34rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 190px auto;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 22px;
   }
-  .credfolder .folder-float__item {
-    padding: 4px;
-    border-radius: 9px;
+  .certcard__info h3 {
+    font-size: 1.15rem;
   }
-  .credfolder .folder-float {
-    font-size: 12.5px;
+  .certcard__desc {
+    font-size: 0.86rem;
+  }
+  .certcard__actions .btn {
+    flex: 1;
   }
 }
 

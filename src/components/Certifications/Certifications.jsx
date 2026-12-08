@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, ExternalLink, Maximize2, X } from 'lucide-react';
+import { Award, BadgeCheck, ExternalLink, Maximize2, X } from 'lucide-react';
 import Reveal from '../common/Reveal';
 import ScrambleText from '../common/ScrambleText';
 import useScrollLock from '../../hooks/useScrollLock';
-import useInView from '../../hooks/useInView';
-import FolderFloat from '../common/FolderFloat/FolderFloat';
+import ScrollStack, { ScrollStackItem } from '../common/ScrollStack/ScrollStack';
 import { CERTIFICATIONS } from '../../data/certificationsData';
 import './Certifications.css';
 
@@ -35,7 +34,14 @@ function CertificateArt({ cert }) {
 function CertVisual({ cert }) {
   const [failed, setFailed] = useState(false);
   if (cert.image && !failed) {
-    return <img className="cert-img" src={cert.image} alt={`${cert.title} certificate`} onError={() => setFailed(true)} />;
+    return <img
+        className="cert-img"
+        src={cert.image}
+        width={cert.imageSize?.[0]}
+        height={cert.imageSize?.[1]}
+        alt={`${cert.title} certificate`}
+        onError={() => setFailed(true)}
+      />;
   }
   return <CertificateArt cert={cert} />;
 }
@@ -94,61 +100,9 @@ function Lightbox({ cert, onClose }) {
   );
 }
 
-// Folder colours from the deep-green palette the site's accent sits in.
-const FOLDER_COLORS = {
-  folderColor: '#0B2B26',
-  frontColor: '#235347',
-  paperColor: '#DAF1DE',
-  itemColor: '#DAF1DE',
-  itemTextColor: '#051F20',
-  labelColor: '#DAF1DE',
-};
-
-// Each pill is the certificate photo; the title stays as its accessible name.
-const PILLS = CERTIFICATIONS.map((c) => ({
-  label: `${c.title} certificate`,
-  value: c.id,
-  content: (
-    <img
-      className="credfolder__thumb"
-      src={c.image}
-      width={c.imageSize[0]}
-      height={c.imageSize[1]}
-      alt=""
-      draggable="false"
-    />
-  ),
-}));
-
-// Thumbnail height per breakpoint; `lift` must clear it so photos rise fully above the folder.
-const THUMB_H = { wide: 132, narrow: 82 };
-
-function useMedia(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const onChange = () => setMatches(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, [query]);
-  return matches;
-}
-
 export default function Certifications() {
   const [preview, setPreview] = useState(null);
   const closePreview = useCallback(() => setPreview(null), []);
-  const narrow = useMedia('(max-width: 560px)');
-  const touch = useMedia('(hover: none), (pointer: coarse)');
-  const [folderRef, inView] = useInView({ threshold: 0.5 });
-
-  // Open the folder once when the section scrolls into view, so the certificates fly out.
-  useEffect(() => {
-    if (!inView) return;
-    const trigger = folderRef.current?.querySelector('.folder-float__trigger');
-    if (trigger?.getAttribute('aria-expanded') === 'false') trigger.click();
-  }, [inView, folderRef]);
-
-  const onSelect = (id) => setPreview(CERTIFICATIONS.find((c) => c.id === id) ?? null);
 
   return (
     <section id="certifications" className="section certs">
@@ -163,34 +117,67 @@ export default function Certifications() {
           <p className="section-sub">Hackathons where ideas had hours, not months, to become working software.</p>
         </Reveal>
 
-        <div ref={folderRef} className="credfolder">
-          <FolderFloat
-            items={PILLS}
-            label="Verified credentials"
-            sublabel={`${CERTIFICATIONS.length} hackathon certificates`}
-            trigger={touch ? 'click' : 'hover'}
-            closeOnSelect={false}
-            physics
-            drift={0.5}
-            onSelect={onSelect}
-            {...FOLDER_COLORS}
-            width={narrow ? 220 : 260}
-            height={narrow ? 156 : 180}
-            radius={16}
-            spread={narrow ? 168 : 320}
-            lift={(narrow ? THUMB_H.narrow : THUMB_H.wide) + 36}
-            tilt={8}
-            flapAngle={34}
-            restAngle={16}
-            openDuration={560}
-            stagger={70}
-            bounce={0.3}
-          />
-        </div>
-        <p className="credfolder__hint mono">
-          <span className="credfolder__hint-mouse">hover the folder · click a certificate to view it full size · drag them around</span>
-          <span className="credfolder__hint-touch">tap the folder · tap a certificate to view it</span>
-        </p>
+        {/* Cards pin under the fixed navbar and stack as the page scrolls.
+            smoothScroll stays off so the rest of the site keeps native scrolling. */}
+        <ScrollStack
+          className="certstack"
+          useWindowScroll
+          smoothScroll={false}
+          stackPosition={110}
+          itemDistance={90}
+          itemStackDistance={26}
+          itemScale={0.04}
+          baseScale={0.86}
+          dimAmount={0.25}
+          holdDistance={160}
+        >
+          {CERTIFICATIONS.map((c, i) => (
+            <ScrollStackItem key={c.id} itemClassName="certcard" style={{ '--a1': c.accent, '--a2': c.accent2 }}>
+              <button
+                type="button"
+                className="certcard__visual"
+                onClick={() => setPreview(c)}
+                aria-label={`Open ${c.title} certificate`}
+              >
+                <CertVisual cert={c} />
+                <span className="certcard__zoom">
+                  <Maximize2 size={15} /> View
+                </span>
+              </button>
+
+              <div className="certcard__info">
+                <div className="certcard__meta mono">
+                  <span className="certcard__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="certcard__verified">
+                    <BadgeCheck size={14} /> Verified
+                  </span>
+                  <span className="certcard__date">{c.date}</span>
+                </div>
+                <h3>{c.title}</h3>
+                <p className="certcard__issuer mono">
+                  {c.issuer} · {c.type}
+                </p>
+                {c.credentialId && <p className="certcard__id mono">Credential ID: {c.credentialId}</p>}
+                <p className="certcard__desc">{c.description}</p>
+                <ul className="certcard__tags">
+                  {c.tags.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="certcard__actions">
+                  <button type="button" className="btn btn-primary btn-sm" onClick={() => setPreview(c)}>
+                    <Maximize2 size={14} /> Preview
+                  </button>
+                  <a className="btn btn-ghost btn-sm" href={c.link} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink size={14} /> Issuer
+                  </a>
+                </div>
+              </div>
+            </ScrollStackItem>
+          ))}
+        </ScrollStack>
       </div>
       <Lightbox cert={preview} onClose={closePreview} />
     </section>
