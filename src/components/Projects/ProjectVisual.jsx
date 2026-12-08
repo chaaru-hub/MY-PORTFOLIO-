@@ -187,7 +187,39 @@ function CivicVisual() {
   );
 }
 
-const VISUALS = { resq: ResQVisual, ecomind: EcoMindVisual, 'civic-ai': CivicVisual };
+// 0 = free, 1 = taken; the highlighted slot is the one being booked.
+const SLOTS = [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0];
+const BOOKED = 4;
+
+function ParkFlowVisual() {
+  return (
+    <Chrome url="parkflow.app/book">
+      <div className="pv-park">
+        <div className="pv-park__head mono">
+          <span>LEVEL B1 · 12 SLOTS</span>
+          <span className="pv-park__chip">QR paid ✓</span>
+        </div>
+        <div className="pv-park__lot">
+          {SLOTS.map((taken, i) => (
+            <span
+              key={i}
+              className={`pv-park__slot ${taken ? 'is-taken' : ''} ${i === BOOKED ? 'is-booked' : ''}`}
+              style={{ '--i': i }}
+            >
+              {i === BOOKED && <i className="pv-park__car" />}
+            </span>
+          ))}
+        </div>
+        <div className="pv-park__card mono">
+          <b>ENTRY CARD</b>
+          <span>B1-05 · 10:30–12:30</span>
+        </div>
+      </div>
+    </Chrome>
+  );
+}
+
+const VISUALS = { resq: ResQVisual, ecomind: EcoMindVisual, 'civic-ai': CivicVisual, parkflow: ParkFlowVisual };
 
 export default function ProjectVisual({ id }) {
   const Visual = VISUALS[id];

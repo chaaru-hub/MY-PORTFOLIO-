@@ -75,4 +75,27 @@ export const PROJECTS = [
     repo: `${GITHUB}?tab=repositories&q=Civic`,
     live: 'https://civic-ai-omega-rose.vercel.app/',
   },
+  // PLACEHOLDER from the demo recording — replace with the real project details, repo and live link.
+  {
+    id: 'parkflow',
+    title: 'ParkFlow',
+    subtitle: 'Smart Parking Booking System to cut traffic',
+    category: 'Smart City · Mobility',
+    year: '2026',
+    gradient: 'linear-gradient(135deg, #ffb52e 0%, #e8731c 50%, #b3123b 100%)',
+    accent: '#ffb52e',
+    summary:
+      'Pre-book a parking slot, pay by QR and get a digital entry card, so drivers stop circling the block.',
+    problem: '',
+    purpose: '',
+    highlights: [
+      'Booking with name, phone, plate and time',
+      'Admin portal verifies payment, issues card',
+      'Overstay charge from entry and exit time',
+      'Mobile app downloadable via QR',
+    ],
+    stack: ['React', 'Vite', 'Node', 'SQL'],
+    repo: GITHUB,
+    live: '',
+  },
 ];
