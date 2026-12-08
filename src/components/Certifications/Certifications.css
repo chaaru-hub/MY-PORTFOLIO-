@@ -4,12 +4,35 @@
    slides up over it and the ones beneath shrink and dim.
    ========================================================== */
 
+/* Heading pinned under the navbar for the whole section (desktop / tall screens). */
+.certs__head.is-pinned {
+  position: sticky;
+  top: calc(var(--nav-h) + 14px);
+  z-index: 0;
+}
+
+.certs__head.is-pinned .section-head {
+  margin-bottom: 22px;
+}
+
+/* one-line title so the pinned heading stays compact */
+.certs__head.is-pinned .section-title {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  margin-bottom: 8px;
+}
+
+.certs__head.is-pinned .section-tag {
+  margin-bottom: 8px;
+}
+
 .certstack .scroll-stack__inner {
   padding-inline: 0;
 }
 
 .certstack .certcard {
-  height: 26rem;
+  /* fit under the pinned heading, with room for the two cards stacked behind it */
+  height: min(26rem, calc(100svh - var(--stack-top, 110px) - 76px));
+  min-height: 18rem;
   max-width: 1000px;
   margin-inline: auto;
   padding: 26px;

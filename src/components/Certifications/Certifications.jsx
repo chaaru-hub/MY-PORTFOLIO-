@@ -100,39 +100,96 @@ function Lightbox({ cert, onClose }) {
   );
 }
 
+// Pin the heading only where there is room for it plus a full card below it.
+const PIN_QUERY = '(min-width: 761px) and (min-height: 680px)';
+const NAV_GAP = 14; // heading sits this far below the navbar
+const HEAD_GAP = 22; // cards stack this far below the heading
+const UNPINNED_STACK_TOP = 110; // just under the navbar
+const STACK_OFFSET = 26; // itemStackDistance
+
+function useMedia(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = () => setMatches(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [query]);
+  return matches;
+}
+
 export default function Certifications() {
   const [preview, setPreview] = useState(null);
   const closePreview = useCallback(() => setPreview(null), []);
+  const pinned = useMedia(PIN_QUERY);
+  const headRef = useRef(null);
+  const [stackTop, setStackTop] = useState(UNPINNED_STACK_TOP);
+  const [release, setRelease] = useState(0);
+
+  // While pinned, the cards stack directly under the heading, so track its height.
+  // `release` is the distance from the heading's bottom to the bottom of the finished
+  // stack: used as the heading's sticky bottom margin, it unpins the heading at the same
+  // moment the cards unpin, so the cards never scroll away over a still-pinned heading.
+  useEffect(() => {
+    const head = headRef.current;
+    if (!pinned || !head) return undefined;
+    const measure = () => {
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+      setStackTop(Math.round(nav + NAV_GAP + head.offsetHeight + HEAD_GAP));
+      const card = document.querySelector('.certcard');
+      if (card) setRelease(HEAD_GAP + (CERTIFICATIONS.length - 1) * STACK_OFFSET + card.offsetHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(head);
+    const card = document.querySelector('.certcard');
+    if (card) ro.observe(card);
+    return () => ro.disconnect();
+  }, [pinned]);
+  const stackPosition = pinned ? stackTop : UNPINNED_STACK_TOP;
 
   return (
     <section id="certifications" className="section certs">
       <div className="container">
-        <Reveal className="section-head">
-          <p className="section-tag">
-            <ScrambleText text="Verified Credentials" />
-          </p>
-          <h2 className="section-title">
-            Proof of <span className="text-gradient">building under pressure</span>.
-          </h2>
-          <p className="section-sub">Hackathons where ideas had hours, not months, to become working software.</p>
-        </Reveal>
+        {/* Pinned heading: stays put while the certificate cards scroll and stack beneath it. */}
+        <div
+          ref={headRef}
+          className={`certs__head ${pinned ? 'is-pinned' : ''}`}
+          style={pinned ? { marginBottom: release } : undefined}
+        >
+          <Reveal className="section-head">
+            <p className="section-tag">
+              <ScrambleText text="Verified Credentials" />
+            </p>
+            <h2 className="section-title">
+              Proof of <span className="text-gradient">building under pressure</span>.
+            </h2>
+            <p className="section-sub">Hackathons where ideas had hours, not months, to become working software.</p>
+          </Reveal>
+        </div>
 
-        {/* Cards pin under the fixed navbar and stack as the page scrolls.
+        {/* Cards pin under the heading (or the navbar on small screens) and stack as the page scrolls.
             smoothScroll stays off so the rest of the site keeps native scrolling. */}
+        {/* cancels the heading's release margin so the layout itself doesn't move */}
+        <div style={pinned ? { marginTop: -release } : undefined}>
         <ScrollStack
           className="certstack"
           useWindowScroll
           smoothScroll={false}
-          stackPosition={110}
+          stackPosition={stackPosition}
           itemDistance={90}
-          itemStackDistance={26}
+          itemStackDistance={STACK_OFFSET}
           itemScale={0.04}
           baseScale={0.86}
           dimAmount={0.25}
           holdDistance={160}
         >
           {CERTIFICATIONS.map((c, i) => (
-            <ScrollStackItem key={c.id} itemClassName="certcard" style={{ '--a1': c.accent, '--a2': c.accent2 }}>
+            <ScrollStackItem
+              key={c.id}
+              itemClassName="certcard"
+              style={{ '--a1': c.accent, '--a2': c.accent2, '--stack-top': `${stackPosition}px` }}
+            >
               <button
                 type="button"
                 className="certcard__visual"
@@ -178,6 +235,7 @@ export default function Certifications() {
             </ScrollStackItem>
           ))}
         </ScrollStack>
+        </div>
       </div>
       <Lightbox cert={preview} onClose={closePreview} />
     </section>
