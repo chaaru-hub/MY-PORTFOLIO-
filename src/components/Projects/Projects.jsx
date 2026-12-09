@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Code2, RotateCw, X } from 'lucide-react';
+import { ArrowUpRight, Code2, RotateCw, X } from 'lucide-react';
 import Reveal from '../common/Reveal';
 import ScrambleText from '../common/ScrambleText';
 import { GithubIcon } from '../common/BrandIcons';
 import { PROJECTS } from '../../data/projectsData';
-import ProjectVisual from './ProjectVisual';
+import ProjectGlyph from './ProjectGlyph';
 import { reserveFrames } from '../../utils/motionBudget';
 import './Projects.css';
 
@@ -115,37 +115,28 @@ function ProjectCard({ project, index, rect, isActive, isCompact, visualKey, onO
           {/* BACK */}
           <div className="pcard__face pback" aria-hidden={!isActive} inert={!isActive}>
             <div className="pback__inner">
-              <div className="pback__visual">
-                {visualKey > 0 && <ProjectVisual key={visualKey} id={project.id} />}
-                <span className="pback__caption mono">Illustrative interface</span>
+              <div className="pback__head mono">
+                <span className="pback__badge">
+                  {String(index + 1).padStart(2, '0')} · {project.category}
+                </span>
+                <span className="pback__tag">Illustrative</span>
               </div>
 
-              <div className="pback__text">
-                <p className="pback__badge mono">
-                  {String(index + 1).padStart(2, '0')} · {project.category}
-                </p>
-                <h3 className="pback__title">{project.title}</h3>
-                <p className="pback__summary">{project.summary}</p>
-                <ul className="pback__highlights">
-                  {project.highlights.map((h, i) => (
-                    <li key={h} style={{ '--d': `${380 + i * 70}ms` }}>
-                      <CheckCircle2 size={15} />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="pback__chips">
-                  {project.stack.map((t) => (
-                    <li key={t} className="chip">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+              <div className="pback__visual" aria-hidden="true">
+                <ProjectGlyph key={visualKey} id={project.id} />
               </div>
+
+              <h3 className="pback__title">{project.title}</h3>
+              <p className="pback__summary">{project.summary}</p>
+              <ul className="pback__chips">
+                {project.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
 
               <div className="pback__actions">
                 <a className="btn btn-ghost btn-sm" href={project.repo} target="_blank" rel="noopener noreferrer">
-                  <GithubIcon size={15} /> Repository
+                  <Code2 size={15} /> Repository
                 </a>
                 {project.live ? (
                   <a
