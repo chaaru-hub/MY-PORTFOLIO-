@@ -53,7 +53,7 @@ src/
     Hero/                     typewriter + interactive 3D tech globe (TechGlobe: canvas sphere, projected logo nodes, drag/hover) or the radial orbit arena (CSS --angle) around an animated KSCS monogram; click it to replay the cascade
     About/ProfileIDCard       developer-pass front (photo, seal, info grid, access matrix) + system-profile back (mag stripe, terminal, signature); holographic reel-down entrance (string reels out, card spins in, scan line) → pendulum sway, 3D hover flip, click bob to replay
     Skills/                   tech-matrix bubbles + HUD tooltip, eased counters
-    Projects/                 4 cards in a 2×2 grid; hover flips a card into a large panel while the others slide into a side column (layout() in Projects.jsx); animated mock UI per project (ProjectVisual)
+    Projects/                 4 cards in a 2×2 grid; hover flips a card into a large panel while the others slide into a side column (layout() in Projects.jsx); simple accent-coloured glyph per project (ProjectGlyph)
     Certifications/           React Bits ScrollStack (common/ScrollStack, window scroll): heading stays pinned while certificate cards pin and stack beneath it (released together); lightbox (Esc, scroll lock)
     Resume/                   lazy-loaded PDF.js viewer (legacy build): zoom, open in new tab, download
     Contact/                  large email (copy / send) with LinkedIn + GitHub cards underneath
