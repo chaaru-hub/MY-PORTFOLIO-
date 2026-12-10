@@ -75,7 +75,7 @@ export const PROJECTS = [
     repo: `${GITHUB}?tab=repositories&q=Civic`,
     live: 'https://civic-ai-omega-rose.vercel.app/',
   },
-  // PLACEHOLDER from the demo recording — replace with the real project details, repo and live link.
+  // Details taken from the demo recording; links supplied by Chaaru.
   {
     id: 'parkflow',
     title: 'ParkFlow',
@@ -95,7 +95,8 @@ export const PROJECTS = [
       'Mobile app downloadable via QR',
     ],
     stack: ['React', 'Vite', 'Node', 'SQL'],
-    repo: GITHUB,
-    live: '',
+    // LinkedIn short links supplied by Chaaru — swap for the direct GitHub / site URLs when handy.
+    repo: 'https://lnkd.in/eenEyJR3',
+    live: 'https://lnkd.in/e43twhxf',
   },
 ];
