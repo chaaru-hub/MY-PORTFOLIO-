@@ -49,7 +49,7 @@ export const PROJECTS = [
     ],
     stack: ['React', 'Vite', 'Python', 'FastAPI', 'Chart.js'],
     repo: `${GITHUB}?tab=repositories&q=EcoMind`,
-    live: 'https://ecomind-ai-j4zu.vercel.app/settings',
+    live: 'https://ecomind-ai-j4zu.vercel.app/ai',
   },
   {
     id: 'civic-ai',
