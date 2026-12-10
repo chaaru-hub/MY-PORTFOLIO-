@@ -75,28 +75,26 @@ export const PROJECTS = [
     repo: `${GITHUB}?tab=repositories&q=Civic`,
     live: 'https://civic-ai-omega-rose.vercel.app/',
   },
-  // Details taken from the demo recording; links supplied by Chaaru.
   {
     id: 'parkflow',
-    title: 'ParkFlow',
-    subtitle: 'Smart Parking Booking System to cut traffic',
+    title: 'SmartBay',
+    subtitle: 'ParkFlow · Smart parking pre-booking with digital entry cards',
     category: 'Smart City · Mobility',
     year: '2026',
     gradient: 'linear-gradient(135deg, #ffb52e 0%, #e8731c 50%, #b3123b 100%)',
     accent: '#ffb52e',
     summary:
-      'Pre-book a parking slot, pay by QR and get a digital entry card, so drivers stop circling the block.',
+      'Reserve a bay before you leave, pay by wallet or QR, and drive in with a digital entry card, with live bay maps, an admin portal and Android apps for customers, admins and the gate.',
     problem: '',
     purpose: '',
     highlights: [
-      'Booking with name, phone, plate and time',
-      'Admin portal verifies payment, issues card',
-      'Overstay charge from entry and exit time',
-      'Mobile app downloadable via QR',
+      'Live lot map with no double-booking and 15-minute holds',
+      'Admin verifies payment and issues the entry card',
+      'Gate scanner app checks passes and logs cars in and out',
+      'Automatic overstay charge at check-out',
     ],
-    stack: ['React', 'Vite', 'Node', 'SQL'],
-    // LinkedIn short links supplied by Chaaru — swap for the direct GitHub / site URLs when handy.
-    repo: 'https://lnkd.in/eenEyJR3',
-    live: 'https://lnkd.in/e43twhxf',
+    stack: ['React', 'Vite', 'Tailwind', 'Supabase', 'Capacitor'],
+    repo: 'https://github.com/chaaru-hub/SmartBay',
+    live: 'https://smartbay-rho.vercel.app/',
   },
 ];
