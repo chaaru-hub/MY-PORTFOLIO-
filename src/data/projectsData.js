@@ -94,7 +94,7 @@ export const PROJECTS = [
       'Automatic overstay charge at check-out',
     ],
     stack: ['React', 'Vite', 'Tailwind', 'Supabase', 'Capacitor'],
-    repo: 'https://github.com/chaaru-hub/SmartBay',
-    live: 'https://smartbay-rho.vercel.app/',
+    repo: 'https://github.com/chaaru-hub/park-flow-',
+    live: 'https://park-flow-fawn.vercel.app/',
   },
 ];
