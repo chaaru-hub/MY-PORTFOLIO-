@@ -9,20 +9,55 @@
   margin-top: 56px;
 }
 
-.pgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+/* Carousel stage. Cards are sized by Projects.jsx (carouselSize). */
+.pcarousel {
+  position: relative;
+  margin-inline: auto;
+  transition: height 0.3s var(--ease-out);
 }
 
-/* An odd last card sits centred under the others */
-.pgrid__cell:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 14px);
+/* The carousel card is just a frame; the project card draws the surface. */
+.pcarousel .depth-carousel__card {
+  background: transparent;
+  overflow: visible;
+}
+
+.pcarousel .depth-carousel__tint {
+  border-radius: inherit;
+}
+
+/* Theme-aware carousel controls */
+.pcarousel .depth-carousel__arrow {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--bg-elev) 75%, transparent);
+  color: var(--text);
+}
+
+.pcarousel .depth-carousel__arrow:hover {
+  border-color: var(--accent-1, var(--border-strong));
+  background: var(--bg-elev-2);
+}
+
+.pcarousel .depth-carousel__dots {
+  bottom: 0;
+  background: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+  border: 1px solid var(--border);
+}
+
+.pcarousel .depth-carousel__dot {
+  background: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.pcarousel .depth-carousel__dot.is-active {
+  background: var(--text);
+}
+
+.pcarousel .depth-carousel:focus-visible {
+  outline-color: var(--border-strong);
 }
 
 .fcard {
+  width: 100%;
   height: 100%;
   perspective: 1800px;
 }
@@ -275,34 +310,58 @@
 
 /* ---------- Smaller screens ---------- */
 
-@media (max-width: 860px) {
-  .pgrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-
-  .pgrid__cell:last-child:nth-child(odd) {
-    width: 100%;
-  }
+/* Phone layout: a long back face scrolls inside the card */
+.pcarousel.is-narrow .fback {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-@media (max-width: 480px) {
-  .fcard__face {
-    padding: 18px 18px 20px;
-    border-radius: 22px;
-  }
+/* Phone layout: tighter spacing so the whole back face fits the card */
+.pcarousel.is-narrow .fcard__face {
+  padding: 18px 16px 18px;
+}
 
-  .ffront__visual {
-    height: 190px;
-  }
+.pcarousel.is-narrow .ffront__visual {
+  height: 200px;
+}
 
-  .fback__features {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.pcarousel.is-narrow .fback__title {
+  margin-top: 10px;
+}
 
-  .fback__flip {
-    margin-left: 0;
-  }
+.pcarousel.is-narrow .fback__summary {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.pcarousel.is-narrow .fback__features {
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.pcarousel.is-narrow .fback__features li {
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  gap: 8px;
+}
+
+.pcarousel.is-narrow .fback__chips {
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.pcarousel.is-narrow .fback__actions {
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.pcarousel.is-narrow .fbtn {
+  padding: 9px 14px;
+  font-size: 0.82rem;
+}
+
+.pcarousel.is-narrow .fback__flip {
+  padding: 8px 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -533,4 +592,11 @@
 :root[data-motion='reduced'] .pg-die,
 :root[data-motion='reduced'] .pg-token--on {
   animation: none;
+}
+
+/* In the carousel the card has a fixed height: the drawing box takes up the spare room */
+.pcarousel .ffront__visual {
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 180px;
 }

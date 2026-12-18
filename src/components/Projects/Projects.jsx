@@ -1,20 +1,34 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Code2, RotateCcw, RotateCw } from 'lucide-react';
 import Reveal from '../common/Reveal';
 import ScrambleText from '../common/ScrambleText';
 import { GithubIcon } from '../common/BrandIcons';
 import { PROJECTS } from '../../data/projectsData';
 import ProjectGlyph from './ProjectGlyph';
+import DepthCarousel from '../common/DepthCarousel/DepthCarousel';
 import './Projects.css';
 
 /* ==========================================================
-   Project cards in a grid. Each card flips in place:
-   the front shows a drawing, title and tagline; the back shows
-   the description, key features, stack and links.
+   Project cards in a React Bits DepthCarousel: the cards recede
+   into a tilted stack; drag, swipe, use the arrows or dots to
+   bring one forward. The front card flips in place: the front
+   shows a drawing, title and tagline; the back shows the
+   description, key features, stack and links.
    ========================================================== */
 
 const FEATURE_DOTS = ['#7c5cff', '#14b8a6', '#facc15', '#f05454'];
 const FLIP_MS = 700; // matches the CSS flip transition
+const NARROW = 640; // below this the cards fill the width and the arrows hide
+const ITEMS = PROJECTS.map((p) => ({ key: p.id, alt: p.title, project: p }));
+
+/** Carousel sizing for the available width. */
+function carouselSize(width) {
+  if (width >= NARROW) {
+    return { cardWidth: 460, cardHeight: 540, spread: 150, depth: 170, gutter: 140, stageH: 660, narrow: false };
+  }
+  const cardWidth = Math.max(260, Math.min(420, width - 44));
+  return { cardWidth, cardHeight: 620, spread: 18, depth: 140, gutter: 8, stageH: 700, narrow: true };
+}
 
 function ProjectCard({ project, index, flipped, onFlip }) {
   const cardRef = useRef(null);
@@ -110,7 +124,19 @@ function ProjectCard({ project, index, flipped, onFlip }) {
 }
 
 export default function Projects() {
+  const wrapRef = useRef(null);
+  const [width, setWidth] = useState(1200);
   const [flipped, setFlipped] = useState(() => new Set());
+
+  useLayoutEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return undefined;
+    const measure = () => setWidth(el.clientWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const onFlip = (i, toBack) =>
     setFlipped((prev) => {
@@ -119,6 +145,11 @@ export default function Projects() {
       else next.delete(i);
       return next;
     });
+
+  // A card turns back to its front when it leaves the front of the stack.
+  const onChange = () => setFlipped((prev) => (prev.size ? new Set() : prev));
+
+  const size = carouselSize(width);
 
   return (
     <section id="projects" className="section projects">
@@ -130,16 +161,38 @@ export default function Projects() {
           <h2 className="section-title">
             Built to <span className="text-gradient">solve real problems</span>.
           </h2>
-          <p className="section-sub">Flip a card for the details, the tech stack and the links.</p>
+          <p className="section-sub">
+            Drag, swipe or use the arrows to move through the stack. Flip the front card for the details and links.
+          </p>
         </Reveal>
 
-        <div className="pgrid">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.id} className="pgrid__cell" delay={(i % 2) * 80}>
-              <ProjectCard project={p} index={i} flipped={flipped.has(i)} onFlip={onFlip} />
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <div ref={wrapRef} className={`pcarousel ${size.narrow ? 'is-narrow' : ''}`} style={{ height: size.stageH }}>
+            <DepthCarousel
+              items={ITEMS}
+              ariaLabel="Projects"
+              renderItem={(item, i) => (
+                <ProjectCard project={item.project} index={i} flipped={flipped.has(i)} onFlip={onFlip} />
+              )}
+              cardWidth={size.cardWidth}
+              cardHeight={size.cardHeight}
+              radius={26}
+              tint="var(--bg)"
+              depth={size.depth}
+              spread={size.spread}
+              tilt={22}
+              tiltDirection="right"
+              perspective={1400}
+              visibleCards={4}
+              falloff={0.16}
+              blur={6}
+              gutter={size.gutter}
+              showControls={!size.narrow}
+              loop
+              onChange={onChange}
+            />
+          </div>
+        </Reveal>
 
         <Reveal className="projects__more">
           <a className="btn btn-ghost" data-magnetic href="https://github.com/chaaru-hub" target="_blank" rel="noopener noreferrer">
