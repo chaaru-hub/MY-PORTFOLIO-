@@ -5,6 +5,8 @@ const GITHUB = 'https://github.com/chaaru-hub';
 export const PROJECTS = [
   {
     id: 'resq',
+    tagline: 'Map every incident. Route help where it counts.',
+    features: ['Live incident map', 'Smart allocation', 'Resource tracking', 'Role dashboards'],
     title: 'ResQ',
     subtitle: 'Smart Disaster Resource Allocation & Emergency Response System',
     category: 'Emergency Tech',
@@ -29,6 +31,8 @@ export const PROJECTS = [
   },
   {
     id: 'ecomind',
+    tagline: 'See your energy. Catch the waste early.',
+    features: ['Live IoT data', 'Anomaly alerts', 'Saving tips', 'Per-room charts'],
     title: 'EcoMind-AI',
     subtitle: 'IoT Energy-Saving Dashboard & Anomaly Detection',
     category: 'IoT · AI',
@@ -53,6 +57,8 @@ export const PROJECTS = [
   },
   {
     id: 'civic-ai',
+    tagline: 'Every complaint, sorted and sent to the right desk.',
+    features: ['NLP triage', 'Duplicate merging', 'Status tracking', 'Ward analytics'],
     title: 'Civic AI',
     subtitle: 'Municipal Grievance Triage & Smart Governance',
     category: 'GovTech · NLP',
@@ -77,6 +83,8 @@ export const PROJECTS = [
   },
   {
     id: 'parkflow',
+    tagline: 'Book the bay. Skip the circling.',
+    features: ['Live bay map', 'QR and wallet pay', 'Gate scanner app', 'Overstay billing'],
     title: 'SmartBay',
     subtitle: 'ParkFlow · Smart parking pre-booking with digital entry cards',
     category: 'Smart City · Mobility',
@@ -96,5 +104,25 @@ export const PROJECTS = [
     stack: ['React', 'Vite', 'Tailwind', 'Supabase', 'Capacitor'],
     repo: 'https://github.com/chaaru-hub/park-flow-',
     live: 'https://park-flow-fawn.vercel.app/',
+  },
+  {
+    id: 'dice-deeds',
+    title: 'Dice and Deeds',
+    tagline: 'Buy cities. Build houses. Outlast your rivals.',
+    features: ['2 to 8 players', '22 Indian cities', '3D board and dice', 'Online rooms'],
+    subtitle: 'Multiplayer city-trading board game',
+    category: 'Game · Multiplayer',
+    year: '2026',
+    gradient: 'linear-gradient(135deg, #f05454 0%, #ff8a5c 50%, #6f3cff 100%)',
+    accent: '#f05454',
+    summary:
+      "An original city-trading board game for 2 to 8 players. Roll 3D dice, buy cities from Surat to Mumbai, build houses and hotels, and finish with the highest net worth, shown on a winner's card.",
+    problem: '',
+    purpose: '',
+    highlights: [],
+    stack: ['React', 'Supabase', 'CSS 3D', 'Realtime', 'Postgres'],
+    // Links to come: add the repository and live site here.
+    repo: GITHUB,
+    live: '',
   },
 ];
