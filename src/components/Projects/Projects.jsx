@@ -188,6 +188,9 @@ export default function Projects() {
               blur={6}
               gutter={size.gutter}
               showControls={!size.narrow}
+              // Rotates on its own, pausing on hover or focus, and while a card is flipped open.
+              autoplay={flipped.size === 0}
+              autoplayDelay={3800}
               loop
               onChange={onChange}
             />
